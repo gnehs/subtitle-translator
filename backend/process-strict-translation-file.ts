@@ -135,7 +135,6 @@ export async function processStrictTranslationFile(
     usageRecords,
     analysisCache,
   } = input;
-  const sessionId = crypto.randomUUID();
   const outputPath = outputs[0].path;
   const outputPaths = outputs.map((output) => output.path);
   let pendingOutputWrite = Promise.resolve();
@@ -276,7 +275,6 @@ export async function processStrictTranslationFile(
             requestRateLimiter,
             abortSignal,
             requestAttemptOffset: analysisRequestAttemptOffset,
-            sessionId,
             onUsage: (usage) => {
               usageRecords.push(usage);
               analysisRequestAttemptOffset = Math.max(
@@ -372,7 +370,6 @@ export async function processStrictTranslationFile(
             requestRateLimiter,
             abortSignal,
             requestAttemptOffset,
-            sessionId,
             onUsage: (usage) => {
               usageRecords.push(usage);
               requestAttemptOffset = Math.max(

@@ -11,47 +11,22 @@ export function getClientUserAgent(): string {
   return `subtitle-translator/${clientVersion}`;
 }
 
-function isOpenCodeHost(apiHost: string): boolean {
-  try {
-    const { hostname } = new URL(apiHost);
-    return hostname === "opencode.ai" || hostname.endsWith(".opencode.ai");
-  } catch {
-    return false;
-  }
-}
-
-export function getProviderHeaders({
-  apiHost,
-  sessionId,
-}: {
-  apiHost: string;
-  sessionId?: string;
-}): Record<string, string> {
-  return {
-    // OpenRouter app attribution
-    "HTTP-Referer": "https://github.com/gnehs/subtitle-translator",
-    "X-Title": "Subtitle Translator",
-    // OpenCode Go routes and caches prompts per session
-    ...(sessionId && isOpenCodeHost(apiHost)
-      ? { "x-opencode-session": sessionId }
-      : {}),
-  };
-}
-
 export function createChatProvider({
   apiKey,
   apiHost,
-  sessionId,
 }: {
   apiKey: string;
   apiHost: string;
-  sessionId?: string;
 }) {
   return createOpenAICompatible({
     name: "openai",
     apiKey,
     baseURL: apiHost,
-    headers: getProviderHeaders({ apiHost, sessionId }),
+    headers: {
+      // OpenRouter app attribution
+      "HTTP-Referer": "https://github.com/gnehs/subtitle-translator",
+      "X-Title": "Subtitle Translator",
+    },
     fetch: fetchWithClientUserAgent,
   });
 }

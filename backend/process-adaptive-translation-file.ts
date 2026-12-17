@@ -419,7 +419,6 @@ export async function processAdaptiveTranslationFile(
 ): Promise<void> {
   const { params, abortSignal } = input;
   throwIfAborted(abortSignal);
-  const sessionId = crypto.randomUUID();
 
   const sourceDocument = await readSourceDocument(input);
   const sourceName = sourceDocument.sourceName;
@@ -607,7 +606,6 @@ export async function processAdaptiveTranslationFile(
           : await generateTranslationBrief(subtitles, {
               apiKeys: params.apiKeys,
               apiHost: params.apiHost,
-              sessionId,
               model: params.model,
               targetLanguage: params.lang,
               additional: params.additional,
@@ -643,7 +641,6 @@ export async function processAdaptiveTranslationFile(
   const baseClient = input.modelClient ?? createAiSdkAdaptiveModelClient({
     apiKeys: params.apiKeys,
     apiHost: params.apiHost,
-    sessionId,
     model: params.model,
     targetLanguage: params.lang,
     adaptivePrompt: prompts.adaptivePrompt,

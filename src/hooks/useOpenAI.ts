@@ -4,7 +4,6 @@ export type APIProvider =
   | "openrouter"
   | "openai"
   | "vercel-gateway"
-  | "opencode-go"
   | "openai-compatible";
 
 export function useAPIKeys() {

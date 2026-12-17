@@ -97,7 +97,6 @@ export interface TranslationBriefClientOptions {
   apiKey?: string;
   apiKeys?: readonly string[];
   apiHost?: string;
-  sessionId?: string;
   model?: string;
   targetLanguage?: string;
   lang?: string;
@@ -151,7 +150,6 @@ function createAi(options: TranslationBriefClientOptions) {
   return createChatProvider({
     apiKey: getFirstValidApiKey(options),
     apiHost: options.apiHost?.trim() || DEFAULT_API_HOST,
-    sessionId: options.sessionId,
   });
 }
 

@@ -69,7 +69,6 @@ export interface AiSdkAdaptiveModelClientOptions {
   apiKey?: string;
   apiKeys?: readonly string[];
   apiHost: string;
-  sessionId?: string;
   model: string;
   targetLanguage?: string;
   adaptivePrompt?: string;
@@ -263,7 +262,6 @@ function createAi(options: AiSdkAdaptiveModelClientOptions) {
   return createChatProvider({
     apiKey: getFirstValidApiKey(options),
     apiHost: options.apiHost,
-    sessionId: options.sessionId,
   });
 }
 

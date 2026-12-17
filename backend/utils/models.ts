@@ -16,7 +16,7 @@ const modelListSchema = z.object({
   ),
 });
 
-// Providers that tag models by kind (OpenCode Go, Together, ...) also list
+// Providers that tag models by kind (such as Together) also list
 // models that cannot chat. Other providers use the field differently, such as
 // Anthropic's `type: "model"`, so only known non-chat kinds are dropped.
 const nonChatModelTypes = new Set([

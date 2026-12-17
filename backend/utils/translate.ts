@@ -503,7 +503,6 @@ async function translateSubtitleChunk(
     abortSignal,
     onUsage,
     requestAttemptOffset = 0,
-    sessionId,
   }: {
     apiKeys: string[];
     apiHost: string;
@@ -515,7 +514,6 @@ async function translateSubtitleChunk(
     abortSignal?: AbortSignal;
     onUsage?: UsageCallback;
     requestAttemptOffset?: number;
-    sessionId?: string;
   }
 ) {
   if (core.length === 0) return [];
@@ -527,7 +525,6 @@ async function translateSubtitleChunk(
   const ai = createChatProvider({
     apiKey: getFirstValidApiKey(apiKeys),
     apiHost,
-    sessionId,
   });
 
   const systemPrompt = prompt
@@ -837,7 +834,6 @@ async function analyzeSubtitlesForContext(
     abortSignal,
     onUsage,
     requestAttemptOffset = 0,
-    sessionId,
   }: {
     apiKeys: string[];
     apiHost: string;
@@ -847,7 +843,6 @@ async function analyzeSubtitlesForContext(
     abortSignal?: AbortSignal;
     onUsage?: UsageCallback;
     requestAttemptOffset?: number;
-    sessionId?: string;
   }
 ): Promise<string> {
   const sampledSubtitles = sampleSubtitlesForAnalysis(subtitles);
@@ -856,7 +851,6 @@ async function analyzeSubtitlesForContext(
   const ai = createChatProvider({
     apiKey: getFirstValidApiKey(apiKeys),
     apiHost,
-    sessionId,
   });
 
   await requestRateLimiter?.waitForSlot(abortSignal);

@@ -113,10 +113,6 @@ const providerPresets = {
     label: "api.presets.vercel_gateway",
     host: "https://ai-gateway.vercel.sh/v1",
   },
-  "opencode-go": {
-    label: "api.presets.opencode_go",
-    host: "https://opencode.ai/inference/go/openai/v1",
-  },
   "openai-compatible": {
     label: "api.presets.openai_compatible",
     host: "",
@@ -128,7 +124,11 @@ export default function Settings() {
   const [activeSection, setActiveSection] =
     useState<SettingsSection>("general");
   const [language, setLanguage] = useLocalStorage("language", "en-US");
-  const [provider, setProvider] = useAPIProvider();
+  const [storedProvider, setProvider] = useAPIProvider();
+  // Providers removed from the presets fall back to the custom entry.
+  const provider = Object.hasOwn(providerPresets, storedProvider)
+    ? storedProvider
+    : "openai-compatible";
   const [keys, setKeys] = useAPIKeys();
   const [host, setHost] = useAPIHost();
   const [delay, setDelay] = useDelay();
@@ -364,6 +364,18 @@ export default function Settings() {
                         </SelectGroup>
                       </SelectContent>
                     </Select>
+                    <FieldDescription>
+                      {t("api.presets.magpie")}{" "}
+                      <button
+                        type="button"
+                        className="underline underline-offset-4 hover:text-foreground"
+                        onClick={() =>
+                          void desktop.openExternal("https://github.com/yetone/magpie")
+                        }
+                      >
+                        {t("api.presets.magpieLink")}
+                      </button>
+                    </FieldDescription>
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="settings-api-key">

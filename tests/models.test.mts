@@ -13,16 +13,16 @@ function mockModelList(t: test.TestContext, data: unknown[]) {
 const list = () =>
   fetchAvailableModels({
     apiKey: "test-key",
-    apiHost: "https://opencode.ai/inference/go/openai/v1",
+    apiHost: "https://api.example.com/v1",
   });
 
 test("drops embedding and decision models from typed lists", async (t) => {
   mockModelList(t, [
-    { id: "glm-5.3", type: "chat", owned_by: "opencode" },
+    { id: "glm-5.3", type: "chat", owned_by: "example" },
     { id: "text-embedding-3-small", type: "embedding" },
     { id: "jev-1.14", type: "decision" },
   ]);
-  assert.deepEqual(await list(), [{ id: "glm-5.3", ownedBy: "opencode" }]);
+  assert.deepEqual(await list(), [{ id: "glm-5.3", ownedBy: "example" }]);
 });
 
 test("keeps models whose type is missing or not a known non-chat kind", async (t) => {
