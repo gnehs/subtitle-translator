@@ -161,7 +161,7 @@ test("adaptive file processor writes many-to-one SRT and reuses complete v3 with
     assert.equal(assOutput.includes("Dialogue: 1,"), false);
     assert.match(
       assOutput,
-      /Dialogue: 0,0:00:01\.00,0:00:01\.94,ST Translation,[^\n]*,我不知道他是你哥哥。\\N\{\\rST Original\}I didn't know\n/
+      /Dialogue: 0,0:00:01\.00,0:00:01\.94,ST Translation 0,[^\n]*,我不知道他是你哥哥。\\N\{\\rST Original 0\}I didn't know\n/
     );
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
